@@ -1,0 +1,25 @@
+:root{--tape:#ffd21f;--ink:#141414}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tape);color:var(--ink);font:500 17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 16px 48px}
+h1,h2,.poster,button.slab,a.slab{font-family:"Futura-CondensedExtraBold","Futura Condensed ExtraBold",Futura,"Arial Narrow","Helvetica Neue",Impact,sans-serif;font-stretch:condensed;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+h1{font-size:44px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+h1 a{color:inherit;text-decoration:none}
+h1 svg{width:92px;height:36px;flex:none}
+h2{font-size:28px;margin:32px 0 8px}
+canvas{display:block;width:100%;aspect-ratio:1;background:#fff;touch-action:manipulation;cursor:pointer}
+#msg{min-height:50px;margin:14px 0;text-align:center}
+#row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}
+#row button{height:46px;border:0;border-radius:0;color:#fff;font:900 22px/1 Futura-CondensedExtraBold,"Arial Narrow",sans-serif;cursor:pointer}
+#row button[aria-pressed=true]{box-shadow:inset 0 -7px 0 var(--ink)}
+#row button:disabled{cursor:default}
+.slab{display:block;width:100%;min-height:60px;padding:16px;border:0;border-radius:0;background:var(--ink);color:#fff;font-size:24px;text-align:center;text-decoration:none;cursor:pointer}
+.slab:disabled{opacity:.25;cursor:default}
+.slab.white{background:#fff;color:var(--ink)}
+.slab+.slab{margin-top:8px}
+#won{font-size:52px;margin:0 0 14px}
+#why{margin:14px 0 0}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:4px solid #1f6bed;outline-offset:2px}
+footer{margin-top:40px;font-size:15px}

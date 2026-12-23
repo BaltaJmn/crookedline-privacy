@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crooked Line: the drawing imposter game</title>
+<meta name="description" content="A drawing imposter game for one, two or a whole room. Everyone draws one line of the same picture. One of you has no idea what it is.">
+<link rel="canonical" href="https://crookedline.baltajmn.dev/">
+<meta property="og:title" content="Crooked Line: the drawing imposter game">
+<meta property="og:description" content="A drawing imposter game for one, two or a whole room. Everyone draws one line of the same picture. One of you has no idea what it is.">
+<meta property="og:image" content="https://crookedline.baltajmn.dev/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<h1><a href="/">Crooked Line</a><svg viewBox="0 0 108 40" aria-hidden="true"><path d="M5 22H32L44 6 56 34 66 20H103" fill="none" stroke="#e82b21" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+<p>Everyone draws one line of the same picture. One of you has no idea what it is. Find the line that does not belong.</p>
+<canvas id="sheet" width="960" height="960" role="img" aria-label="Drawing"></canvas>
+<p id="msg" aria-live="polite"></p>
+<div id="row"></div>
+<button id="go" class="slab" disabled></button>
+<div id="after" hidden>
+<p id="won" class="poster"></p>
+<a id="get" class="slab"></a>
+<button id="again" class="slab white"></button>
+<p id="why"></p>
+</div>
+<h2>Alone</h2>
+<p>A new line-up every day, the same for everybody, and more than two hundred to solve when you want another. Each one is a drawing made by several people, one line each. One of them was drawing something else.</p>
+<h2>Two of you</h2>
+<p>Hide one line in a finished drawing and hand over the phone, or send it as a link. The link opens in any browser, so your friend needs no app.</p>
+<h2>The whole room</h2>
+<p>Three to twelve people and one phone. Everybody sees the word but one, who only gets the theme. One line each, two times round, and then everyone points at once.</p><footer><a href="/privacy/">Privacy</a> &middot; <a href="mailto:baltajmn@gmail.com?subject=Crooked%20Line">Write to us</a></footer>
+</main>
+<script src="/store.js"></script><script src="/game.js"></script>
+</body>
+</html>
