@@ -25,3 +25,4 @@ a{color:inherit}
 footer{margin-top:40px;font-size:15px}
 
 :lang(ko) { word-break: keep-all; }
+:lang(ja) { word-break: auto-phrase; }
