@@ -13,9 +13,12 @@ const T = {
   ru: ["Это рисовали {n} человек, каждый по одной линии. Один не знал, что рисует.", "Кто-то спрятал линию в этом рисунке. Найди её.", "Какая линия лишняя?", "Обвинить линию {n}", "Линия {n} честная. Осталась одна попытка.", "Попалась!", "Ушла", "Все рисовали: {w}", "Ещё один рисунок", "Скачать игру", "Играй в одиночку, прячь линию для друга или передавай телефон по кругу.", "Ссылка неполная. Вот другой рисунок.", "Рисунок не загрузился. Проверь соединение и открой ссылку ещё раз."],
   zh: ["{n}个人每人画了一笔，其中一个人根本不知道在画什么。", "朋友在这幅画里藏了一笔，找出来吧。", "哪一笔是假的？", "指认第{n}笔", "第{n}笔是清白的，还剩一次机会。", "抓到了！", "让它溜了", "大家画的是：{w}", "再来一题", "下载游戏", "可以一个人玩，给朋友藏一笔，或者大家传着手机一起玩。", "链接不完整，先看看另一幅画吧。", "画没有加载出来。请检查网络，再打开一次链接。"],
   vi: ["{n} người vẽ bức này, mỗi người một nét. Có một người không biết đang vẽ gì.", "Bạn của bạn đã giấu một nét trong bức vẽ này. Tìm đi.", "Nét nào là giả?", "Buộc tội nét {n}", "Nét {n} vô tội. Còn một lượt.", "Bắt được rồi!", "Nó thoát rồi", "Mọi người đang vẽ: {w}", "Bức khác", "Tải trò chơi", "Chơi một mình, giấu một nét cho bạn bè hoặc chuyền điện thoại quanh phòng.", "Liên kết bị thiếu. Đây là một bức khác.", "Bức vẽ chưa tải được. Hãy kiểm tra kết nối rồi mở lại liên kết."],
-  ar: ["رسم هذا {n} أشخاص، خطًا واحدًا لكل منهم. أحدهم لم يكن يعرف ما هو.", "أخفى صديق خطًا في هذا الرسم. اعثر عليه.", "أي خط هو المزيّف؟", "اتهم الخط {n}", "الخط {n} بريء. بقيت محاولة واحدة.", "أمسكت به!", "لقد هرب", "كان الجميع يرسم: {w}", "واحد آخر", "احصل على اللعبة", "العب وحدك، أو أخفِ خطًا لصديق، أو مرّر الهاتف في الغرفة.", "الرابط غير مكتمل. إليك رسمة أخرى.", "لم تُحمَّل الرسمة. تحقق من الاتصال وافتح الرابط مرة أخرى."]
+  ar: ["رسم هذا {n} أشخاص، خطًا واحدًا لكل منهم. أحدهم لم يكن يعرف ما هو.", "أخفى صديق خطًا في هذا الرسم. اعثر عليه.", "أي خط هو المزيّف؟", "اتهم الخط {n}", "الخط {n} بريء. بقيت محاولة واحدة.", "أمسكت به!", "لقد هرب", "كان الجميع يرسم: {w}", "واحد آخر", "احصل على اللعبة", "العب وحدك، أو أخفِ خطًا لصديق، أو مرّر الهاتف في الغرفة.", "الرابط غير مكتمل. إليك رسمة أخرى.", "لم تُحمَّل الرسمة. تحقق من الاتصال وافتح الرابط مرة أخرى."],
+  ko: ["{n}명이 선 하나씩 그어 만든 그림이에요. 그중 한 명은 뭘 그리는지 전혀 몰랐어요.", "친구가 이 그림에 선 하나를 숨겼어요. 찾아보세요.", "어느 선이 가짜일까요?", "{n}번 선 지목하기", "{n}번 선은 진짜예요. 기회는 한 번 남았어요.", "딱 걸렸어요!", "놓쳤어요", "다들 그린 것: {w}", "하나 더", "게임 받기", "혼자 풀거나, 선을 숨겨 친구에게 문제를 내거나, 폰을 돌려 가며 다 같이 즐겨요.", "링크가 중간에 잘렸어요. 대신 다른 그림을 보여 드릴게요.", "그림을 불러오지 못했어요. 인터넷 연결을 확인하고 링크를 다시 열어 주세요."],
+  "zh-Hant": ["這幅畫是 {n} 個人畫的，一人一筆，其中一個人根本不知道在畫什麼。", "朋友在這幅畫裡藏了一筆，找出來吧。", "哪一筆是假的？", "指認第 {n} 筆", "第 {n} 筆是清白的，還有一次機會。", "抓到了！", "讓它溜了", "大家畫的是：{w}", "再來一題", "下載遊戲", "可以自己玩、藏一筆給朋友找，或是大家傳著手機一起玩。", "這個連結不完整，先看看另一幅畫吧。", "畫沒有載入成功。請檢查網路，再打開一次連結。"],
 };
-const lang = (typeof location === "undefined" ? "en" : new URLSearchParams(location.search).get("hl") || navigator.language || "en").slice(0, 2).toLowerCase();
+const wants = typeof location === "undefined" ? "en" : new URLSearchParams(location.search).get("hl") || navigator.language || "en";
+const lang = /^zh-(tw|hk|mo|hant)/i.test(wants) ? "zh-Hant" : wants.slice(0, 2).toLowerCase();
 const t = (i, v = {}) => (T[lang] || T.en)[i].replace(/\{(\w)\}/g, (_, k) => v[k]);
 const STORE = typeof window === "undefined" ? "" : window.STORE_URL || "";
 const $ = id => document.getElementById(id);
@@ -47,7 +50,7 @@ else fetch("/doodles.json").then(r => { if (!r.ok) throw Error(r.status); return
   if (lang === "ar") document.documentElement.dir = "rtl";
   const cv = $("sheet"), cx = cv.getContext("2d"), M = 0.06, PER = 550, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let u, picked, cleared, over, t0, words = {};
-  fetch("/words.json").then(r => r.ok ? r.json() : null).then(w => { if (w) words = w.l10n[Object.keys(w.l10n).find(k => k.slice(0, 2).toLowerCase() === lang)] || {}; }).catch(() => {});
+  fetch("/words.json").then(r => r.ok ? r.json() : null).then(w => { if (w) words = w.l10n[Object.keys(w.l10n).find(k => k === lang || k.slice(0, 2) === lang)] || {}; }).catch(() => {});
 
   const start = next => { u = next; picked = null; cleared = new Set(); over = false; t0 = performance.now(); $("msg").textContent = u.friend ? t(1) : t(0, { n: u.lines.length }); $("after").hidden = true; $("go").hidden = false;
     $("row").textContent = "";   // the buttons are made once per drawing: made again at each touch, the focus of a keyboard or a screen reader is lost
