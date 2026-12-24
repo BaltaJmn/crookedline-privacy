@@ -23,3 +23,5 @@ canvas{display:block;width:100%;aspect-ratio:1;background:#fff;touch-action:mani
 a{color:inherit}
 :focus-visible{outline:4px solid #1f6bed;outline-offset:2px}
 footer{margin-top:40px;font-size:15px}
+
+:lang(ko) { word-break: keep-all; }
